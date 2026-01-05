@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/icon">
+        <file>resources/icon/settings.ico</file>
+    </qresource>
+    <qresource prefix="/html">
+        <file>resources/html/dashboard.html</file>
+    </qresource>
+</RCC>
