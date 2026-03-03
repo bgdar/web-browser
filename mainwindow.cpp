@@ -4,6 +4,7 @@
 
 #include "page_web.h"
 #include "page_settings.h"
+#include "page_plugins.h"
 
 #include <QMessageBox>
 #include <QTabBar>
@@ -48,6 +49,8 @@ MainWindow::MainWindow(QWidget *parent)
         this,
         &MainWindow::onTabBarDoubleClicked
         );
+
+
 }
 
 MainWindow::~MainWindow()
@@ -73,7 +76,24 @@ void MainWindow::on_settings_clicked()
         );
 
 }
+void MainWindow::on_plugin_toggled(bool checked)
+{
+    QWidget *pagePlugins = new page_plugins(this);
 
+    //ambil index tabLayour yang ada saat ini
+    int lastIndex = ui->mainTabLayout->currentIndex();
+
+   // if(checked){
+        ui->mainTabLayout->insertTab(
+            lastIndex,
+            pagePlugins,
+            QIcon(""),
+            QString("Plugins")
+            );
+  //  }else{
+
+
+}
 //Header End
 
 
@@ -130,6 +150,9 @@ void MainWindow::onTabBarDoubleClicked(int index)
     ui->mainTabLayout->removeTab(index);
     delete page;
 }
+
+
+
 
 
 

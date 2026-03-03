@@ -26,6 +26,8 @@ private slots:
 
       void on_settings_clicked();
 
+      void on_plugin_toggled(bool checked);
+
   private:
     Ui::MainWindow *ui;
 };

@@ -14,8 +14,13 @@ page_web::page_web(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // halama  depan
-    ui->webEngineView->setUrl(QUrl::fromLocalFile(QString(":/html/resources/html/dashboard.html")));
+    // halama  depan | dari local file
+    QUrl dashboard = QUrl::fromLocalFile(QString(":/html/resources/html/dashboard.html"));
+    if(!dashboard.isEmpty() || !dashboard.isValid() ){
+        ui->webEngineView->setUrl(dashboard);
+    }else{
+        ui->webEngineView->setUrl(QUrl("https://google.com")); // default ke gogle
+    }
 }
 
 page_web::~page_web()

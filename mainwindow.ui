@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1028</width>
+    <width>1070</width>
     <height>719</height>
    </rect>
   </property>
@@ -18,9 +18,291 @@
     <bool>false</bool>
    </property>
    <property name="styleSheet">
-    <string notr="true">padding:2px; 
+    <string notr="true">QWidget#mainLayouts{
+padding:2px; 
 border : 2px solid ;
- background: linear-gradient(180deg, #E5E5E5 0%, #C0C0C0 50%, #808080 100%);</string>
+ background: linear-gradient(180deg, #E5E5E5 0%, #C0C0C0 50%, #808080 100%);
+font: 9pt &quot;JetBrainsMono Nerd Font&quot;;
+
+}
+/* =========================================================
+   GLOBAL BASE , buuton , label , ... statrt
+   ========================================================= */
+
+QWidget {
+    background-color: #C0C0C0;        /* Silver */
+    color: #4B4B4B;                   /* Dark Gray */
+    font-family: &quot;Segoe UI&quot;, &quot;Sans Serif&quot;;
+    font-size: 14px;
+}
+
+/* 
+   QLabel
+    */
+
+QLabel {
+    background: transparent;
+    color: #4B4B4B;                   /* Dark Gray */
+}
+
+/* Title / Header label */
+QLabel#lblTitle {
+    color: #333333;                   /* Charcoal */
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Secondary / info text */
+QLabel#lblInfo {
+    color: #4682B4;                   /* Steel Blue */
+    font-size: 13px;
+}
+
+/* Status labels */
+QLabel#lblSuccess {
+    color: #228B22;                   /* Forest Green */
+}
+
+QLabel#lblWarning {
+    color: #FFA500;                   /* Orange */
+}
+
+QLabel#lblError {
+    color: #FF6347;                   /* Tomato Red */
+}
+
+/* Badge style */
+QLabel.badge {
+    background-color: #E5E5E5;        /* Light Gray */
+    color: #333333;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* 
+   QPushButton (GLOBAL)
+    */
+
+QPushButton {
+    background-color: #E5E5E5;        /* Light Gray */
+    color: #4B4B4B;                   /* Dark Gray */
+    border: 1px solid #C0C0C0;        /* Silver */
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+/* Hover */
+QPushButton:hover {
+    background-color: #C0C0C0;        /* Silver */
+}
+
+/* Pressed */
+QPushButton:pressed {
+    background-color: #B0B0B0;
+}
+
+/* Disabled */
+QPushButton:disabled {
+    background-color: #E5E5E5;
+    color: #999999;
+    border: 1px solid #CCCCCC;
+}
+
+/* Primary Button */
+QPushButton#btnPrimary {
+    background-color: #6A7FDB;        /* Slate Blue */
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton#btnPrimary:hover {
+    background-color: #4682B4;        /* Steel Blue */
+}
+
+QPushButton#btnPrimary:pressed {
+    background-color: #333333;        /* Charcoal */
+}
+
+/* Success Button */
+QPushButton#btnSuccess {
+    background-color: #008080;        /* Teal */
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton#btnSuccess:hover {
+    background-color: #228B22;        /* Forest Green */
+}
+
+/* Danger Button */
+QPushButton#btnDanger {
+    background-color: #FF6347;        /* Tomato Red */
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton#btnDanger:hover {
+    background-color: #FF4500;
+}
+
+/* Outline Button */
+QPushButton#btnOutline {
+    background: transparent;
+    color: #6A7FDB;                   /* Slate Blue */
+    border: 1px solid #6A7FDB;
+}
+
+QPushButton#btnOutline:hover {
+    background-color: #E6E6FA;        /* Lavender */
+}
+
+/* 
+   QToolButton
+    */
+
+QToolButton {
+    background-color: #E5E5E5;        /* Light Gray */
+    color: #4B4B4B;                   /* Dark Gray */
+    border: 1px solid #C0C0C0;        /* Silver */
+    padding: 6px;
+    border-radius: 6px;
+}
+
+/* Hover */
+QToolButton:hover {
+    background-color: #C0C0C0;
+}
+
+/* Pressed */
+QToolButton:pressed {
+    background-color: #B0B0B0;
+}
+
+/* Checked (toggle tools) */
+QToolButton:checked {
+    background-color: #6A7FDB;        /* Slate Blue */
+    color: #FFFFFF;
+}
+
+/* Disabled */
+QToolButton:disabled {
+    background-color: #E5E5E5;
+    color: #999999;
+    border: 1px solid #CCCCCC;
+}
+
+/* =========================================================
+   GLOBAL BASE , buuton , label , ... statrt
+   ========================================================= */
+
+/* =========================================================
+   QTabWidget start
+   ========================================================= */
+
+QTabWidget {
+    background-color: #C0C0C0;          /* Silver */
+}
+
+/* Area konten tab */
+QTabWidget::pane {
+    background-color: #E5E5E5;          /* Light Gray */
+    border: 1px solid #C0C0C0;
+    top: -1px;
+}
+
+/* 
+   QTabBar (TAB HEADER)
+*/
+
+QTabBar {
+    background: transparent;
+}
+
+/* Tab default */
+QTabBar::tab {
+    background-color: #E5E5E5;          /* Light Gray */
+    color: #4B4B4B;                     /* Dark Gray */
+    border: 1px solid #C0C0C0;          /* Silver */
+    padding: 8px 16px;
+    margin-right: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+/* Hover tab */
+QTabBar::tab:hover {
+    background-color: #C0C0C0;          /* Silver */
+}
+
+/* Selected tab */
+QTabBar::tab:selected {
+    background-color: #6A7FDB;          /* Slate Blue */
+    color: #FFFFFF;
+    border-bottom-color: #6A7FDB;
+}
+
+/* Selected + Hover */
+QTabBar::tab:selected:hover {
+    background-color: #4682B4;          /* Steel Blue */
+}
+
+/* Disabled tab */
+QTabBar::tab:disabled {
+    background-color: #E5E5E5;
+    color: #999999;
+}
+
+/* 
+   TAB POSITIONS
+    */
+
+/* Tabs on top (default) */
+QTabWidget::tab-bar:top {
+    alignment: left;
+}
+
+/* Tabs on bottom */
+QTabWidget::tab-bar:bottom QTabBar::tab {
+    border-radius: 0 0 6px 6px;
+}
+
+/* 
+   CLOSE BUTTON (Jika tab closable)
+    */
+
+QTabBar::close-button {
+    image: url(:/icons/close.svg);
+    subcontrol-position: right;
+}
+
+QTabBar::close-button:hover {
+    background-color: #FF6347;          /* Tomato Red */
+    border-radius: 4px;
+}
+
+/* 
+   SCROLL BUTTON (Jika tab banyak)
+    */
+
+QTabBar::scroller {
+    background: #E5E5E5;
+}
+
+QTabBar QToolButton {
+    background-color: #E5E5E5;
+    border: 1px solid #C0C0C0;
+    border-radius: 6px;
+}
+
+QTabBar QToolButton:hover {
+    background-color: #C0C0C0;
+}
+
+/* =========================================================
+   QTabWidget end
+   ========================================================= */
+</string>
    </property>
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
@@ -87,7 +369,7 @@ bacground-color :#333333;</string>
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1028</width>
+     <width>1070</width>
      <height>22</height>
     </rect>
    </property>
